@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juul van Orsouw — CV</title>
+  <meta name="description" content="CV of Juul van Orsouw — GIS Specialist & Data Engineer" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Syne (section labels) + Orbitron (display name) + Inter (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans:    ['Inter', 'ui-sans-serif'],
+            heading: ['Syne', 'ui-sans-serif'],
+            display: ['Orbitron', 'ui-sans-serif'],
+          },
+          colors: {
+            bg:     '#0d0d0d',
+            surface:'#161616',
+            border: '#2a2a2a',
+            muted:  '#666666',
+            soft:   '#999999',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #0d0d0d; color: #f0f0f0; font-family: 'Inter', sans-serif; }
+
+    /* Divider row */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2a2a2a;
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #666;
+    }
+    .section-num {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: #444;
+    }
+
+    /* Skill chip */
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid #2a2a2a;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #ccc;
+      background: #161616;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-chip:hover { border-color: #555; color: #fff; }
+    .skill-chip img { width: 14px; height: 14px; object-fit: contain; }
+
+    /* Timeline */
+    .exp-item + .exp-item { border-top: 1px solid #1e1e1e; padding-top: 20px; margin-top: 20px; }
+
+    /* Download btn */
+    .dl-btn {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border: 1px solid #333;
+      border-radius: 3px;
+      color: #999;
+      transition: border-color 0.2s, color 0.2s;
+      cursor: pointer;
+      background: transparent;
+    }
+    .dl-btn:hover { border-color: #888; color: #fff; }
+
+    /* Lang toggle */
+    .lang-btn {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      color: #555;
+      transition: color 0.2s;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+    .lang-btn.active { color: #f0f0f0; border-bottom: 1px solid #f0f0f0; }
+    .lang-btn:hover { color: #ccc; }
+
+    /* Print */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; color: black; }
+      .section-header { border-bottom-color: #ccc; }
+      .skill-chip { border-color: #ccc; color: #333; background: #f5f5f5; }
+    }
+
+    /* Fade in */
+    .fade-in { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-in.show { opacity: 1; transform: none; }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════ TOP NAV ═══════════════════════════ -->
+<nav class="no-print sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between h-12">
+    <span class="font-heading text-xs tracking-widest uppercase text-soft">Juul van Orsouw</span>
+    <div class="flex items-center gap-1">
+      <!-- Language -->
+      <button id="btn-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+      <span class="text-border text-xs">|</span>
+      <button id="btn-nl" class="lang-btn" onclick="setLanguage('nl')">NL</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ MAIN GRID ═══════════════════════════ -->
+<div class="max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 lg:gap-24">
+
+  <!-- ───────── LEFT COLUMN ───────── -->
+  <div class="md:col-span-1 space-y-10">
+
+    <!-- 01 PHOTO -->
+    <div class="fade-in">
+      <div class="section-header">
+        <span class="section-label" data-key="sec_photo">Photo</span>
+        <span class="section-num">01</span>
+      </div>
+      <div class="aspect-[3/4] overflow-hidden bg-surface rounded-sm">
+        <img
+          src="assets/img/profile.jpg"
+          alt="Juul van Orsouw"
+          class="w-full h-full object-cover object-top grayscale"
+          onerror="this.style.display='none'; this.parentNode.style.background='#1a1a1a';"
+        />
+      </div>
+    </div>
+
+    <!-- 04 CONTACTS -->
+    <div class="fade-in">
+      <div class="section-header">
+        <span class="section-label" data-key="sec_contacts">Contacts</span>
+        <span class="section-num">04</span>
+      </div>
+      <div class="space-y-3 text-sm text-soft">
+        <div>
+          <p class="section-label mb-1" data-key="contact_email_label">Email</p>
+          <a href="mailto:juulvanorsouw@gmail.com" class="text-white/70 hover:text-white transition-colors text-xs break-all">juulvanorsouw@gmail.com</a>
+        </div>
+        <div>
+          <p class="section-label mb-1">LinkedIn</p>
+          <a href="https://www.linkedin.com/in/juulvanorsouw/" target="_blank" rel="noopener"
+             class="text-white/70 hover:text-white transition-colors text-xs">juulvanorsouw</a>
+        </div>
+        <div>
+          <p class="section-label mb-1">GitHub</p>
+          <a href="https://github.com/juulvanorsouw" target="_blank" rel="noopener"
+             class="text-white/70 hover:text-white transition-colors text-xs">juulvanorsouw</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 LANGUAGES -->
+    <div class="fade-in">
+      <div class="section-header">
+        <span class="section-label" data-key="sec_languages">Languages</span>
+        <span class="section-num">05</span>
+      </div>
+      <div class="space-y-2 text-xs text-soft">
+        <div class="flex justify-between">
+          <span data-key="lang_dutch">Dutch</span>
+          <span class="text-muted" data-key="lang_dutch_level">Native</span>
+        </div>
+        <div class="flex justify-between">
+          <span data-key="lang_english">English</span>
+          <span class="text-muted" data-key="lang_english_level">Professional</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /left col -->
+
+  <!-- ───────── RIGHT COLUMN ───────── -->
+  <div class="md:col-span-2 space-y-12">
+
+    <!-- 02 NAME -->
+    <div class="fade-in">
+      <div class="section-header">
+        <span class="section-label" data-key="sec_name">Name</span>
+        <span class="section-num">02</span>
+      </div>
+      <h1 class="font-sans text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-white" style="font-weight:600; letter-spacing:-0.02em;">
+        Juul van Orsouw,<br>
+        <span class="text-soft" data-key="name_title" style="font-weight:400;">GIS Specialist</span>
+      </h1>
+    </div>
+
+    <!-- 03 ABOUT -->
+    <div class="fade-in">
+      <div class="section-header">
+        <span class="section-label" data-key="sec_about">About Myself</span>
+        <span class="section-num">03</span>
+      </div>
+      <p class="text-sm leading-relaxed text-white/60" data-key="about_text">
+        I am a GIS Specialist building geospatial products at Glint Solar. I work across multiple countries
+        as part of a team designing data pipelines and customer-facing GIS tooling on AWS, mostly with Python
+        and Shell. I focus on turning complex spatial data into reliable products. Outside of work, I compete
+        in the Dutch national GeoGuessr championship.
+      </p>
+    </div>
+
+    <!-- 06 SKILLS -->
+    <div class="fade-in">
+      <div class="section-header">
+        <span class="section-label" data-key="sec_skills">Skills</span>
+        <span class="section-num">06</span>
+      </div>
+
+      <p class="section-label mb-3" data-key="skills_tech_heading">Technical</p>
+      <div class="flex flex-wrap gap-2 mb-6">
+
+        <!-- Python -->
+        <span class="skill-chip">
+          <img src="https://cdn.simpleicons.org/python/ffffff" alt="Python" />
+          Python
+        </span>
+
+        <!-- AWS -->
+        <span class="skill-chip">
+          <img src="https://cdn.simpleicons.org/amazonwebservices/ffffff" alt="AWS"
+               onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/120px-Amazon_Web_Services_Logo.svg.png'; this.style.filter='grayscale(1) brightness(3)';" />
+          AWS
+        </span>
+
+        <!-- ArcGIS Pro -->
+        <span class="skill-chip">
+          <img src="https://cdn.simpleicons.org/arcgis/ffffff" alt="ArcGIS"
+               onerror="this.src='https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/arcgis.svg'; this.style.filter='invert(1)';" />
+          ArcGIS Pro
+        </span>
+
+        <!-- QGIS -->
+        <span class="skill-chip">
+          <img src="https://cdn.simpleicons.org/qgis/ffffff" alt="QGIS"
+               onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/qgis/QGIS/master/images/themes/default/qgis-icon-60x60.png'; this.style.filter='grayscale(1) invert(1) brightness(2)';" />
+          QGIS
+        </span>
+
+        <!-- FME -->
+        <span class="skill-chip">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/FME_logo.svg/120px-FME_logo.svg.png"
+               alt="FME"
+               style="filter: grayscale(1) brightness(3);"
+               onerror="this.style.display='none';" />
+          FME
+        </span>
+
+        <!-- Git -->
+        <span class="skill-chip">
+          <img src="https://cdn.simpleicons.org/git/ffffff" alt="Git" />
+          Git
+        </span>
+
+        <!-- GitHub -->
+        <span class="skill-chip">
+          <img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub" />
+          GitHub
+        </span>
+
+        <!-- Shell -->
+        <span class="skill-chip">
+          <img src="https://cdn.simpleicons.org/gnubash/ffffff" alt="Shell" />
+          Shell
+        </span>
+
+        <!-- SQL -->
+        <span class="skill-chip">
+          <img src="https://cdn.simpleicons.org/postgresql/ffffff" alt="SQL" />
+          SQL
+        </span>
+
+      </div>
+
+      <p class="section-label mb-3" data-key="skills_personal_heading">Personal</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="skill-chip" data-key="skill_p1">Leadership</span>
+        <span class="skill-chip" data-key="skill_p2">Strategic Thinking</span>
+        <span class="skill-chip" data-key="skill_p3">Commitment</span>
+        <span class="skill-chip" data-key="skill_p4">Agile / Scrum</span>
+        <span class="skill-chip" data-key="skill_p5">Client Communication</span>
+        <span class="skill-chip" data-key="skill_p6">Entrepreneurship</span>
+      </div>
+    </div>
+
+    <!-- 07 EXPERIENCE -->
+    <div class="fade-in">
+      <div class="section-header">
+        <span class="section-label" data-key="sec_experience">Experience</span>
+        <span class="section-num">07</span>
+      </div>
+
+      <div>
+
+        <!-- Glint Solar -->
+        <div class="exp-item pb-5">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">Glint Solar</h3>
+            <span class="text-xs text-muted" data-key="exp_glint_date">Feb 2024 – Present</span>
+          </div>
+          <p class="text-xs text-soft mb-2" data-key="exp_glint_title1">GIS Specialist</p>
+          <p class="text-xs leading-relaxed text-white/50 mb-3" data-key="exp_glint_desc1">
+            Managed geospatial data for assigned countries, adding and maintaining data layers to enhance platform
+            functionality. Communicated with customers to understand data needs and provided tailored solutions,
+            ensuring the integration of relevant geospatial datasets.
+          </p>
+          <p class="text-xs text-soft mb-2" data-key="exp_glint_title2">Intern Data Engineer</p>
+          <p class="text-xs leading-relaxed text-white/50" data-key="exp_glint_desc2">
+            Gained extensive knowledge of AWS and B2B SaaS platforms. Improved programming skills by writing shell
+            scripts and working with Python for data manipulation, using libraries like Beautiful Soup for web scraping.
+          </p>
+        </div>
+
+        <!-- GIS Consultancy Juul -->
+        <div class="exp-item pb-5">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">GIS Consultancy Juul</h3>
+            <span class="text-xs text-muted" data-key="exp_gis_date">Jun 2024 – Present</span>
+          </div>
+          <p class="text-xs text-soft mb-2" data-key="exp_gis_title">Owner / Freelancer</p>
+          <p class="text-xs leading-relaxed text-white/50" data-key="exp_gis_desc">
+            Own freelance business offering GIS specialist services. Improved technical skills in GIS software,
+            spatial data analysis, and interactive maps while learning accounting, entrepreneurship, and client
+            communication.
+          </p>
+        </div>
+
+        <!-- Atlas -->
+        <div class="exp-item pb-5">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">Atlas (Student Association)</h3>
+            <span class="text-xs text-muted" data-key="exp_atlas_date">Jan 2022 – Jul 2025</span>
+          </div>
+          <p class="text-xs text-soft mb-2" data-key="exp_atlas_title">Board Member &amp; President</p>
+          <p class="text-xs leading-relaxed text-white/50" data-key="exp_atlas_desc">
+            Organised guest lectures, social events, pub quizzes, and end-of-year galas. Managed the association's
+            finances, sought out sponsors, and maintained ongoing sponsor relationships.
+          </p>
+        </div>
+
+        <!-- Van Doorn -->
+        <div class="exp-item pb-5">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">Van Doorn Geldermalsen</h3>
+            <span class="text-xs text-muted" data-key="exp_doorn_date">Aug 2023 – Jan 2024</span>
+          </div>
+          <p class="text-xs text-soft mb-2" data-key="exp_doorn_title">Intern GIS Specialist</p>
+          <p class="text-xs leading-relaxed text-white/50" data-key="exp_doorn_desc">
+            Developed first coding skills creating in-house tools with ArcGIS and building a custom data model.
+            Used FME to manipulate and transform spatial data, enhancing integration and automation of workflows.
+          </p>
+        </div>
+
+        <!-- Heijmans -->
+        <div class="exp-item pb-5">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">Heijmans</h3>
+            <span class="text-xs text-muted" data-key="exp_heijmans_date">Nov 2022 – Feb 2023</span>
+          </div>
+          <p class="text-xs text-soft mb-2" data-key="exp_heijmans_title">Intern GIS Specialist</p>
+          <p class="text-xs leading-relaxed text-white/50" data-key="exp_heijmans_desc">
+            Gained experience in a large corporate environment using ArcGIS and FME for geospatial data management.
+            Contributed to real-world GIS projects during a 10-week full-time internship.
+          </p>
+        </div>
+
+        <!-- Kruidvat -->
+        <div class="exp-item">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">Kruidvat</h3>
+            <span class="text-xs text-muted" data-key="exp_kruidvat_date">Oct 2019 – Sep 2023</span>
+          </div>
+          <p class="text-xs text-soft mb-2" data-key="exp_kruidvat_title">Stock Clerk</p>
+          <p class="text-xs leading-relaxed text-white/50" data-key="exp_kruidvat_desc">
+            Developed leadership skills by managing a team of 3–6 people, coordinating tasks and ensuring smooth
+            store operations.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 08 EDUCATION -->
+    <div class="fade-in pb-16">
+      <div class="section-header">
+        <span class="section-label" data-key="sec_education">Education</span>
+        <span class="section-num">08</span>
+      </div>
+
+      <div>
+
+        <div class="exp-item pb-5">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">HAS Green Academy</h3>
+            <span class="text-xs text-muted" data-key="edu_has_date">2021 – 2025</span>
+          </div>
+          <p class="text-xs text-soft" data-key="edu_has_degree">Bachelor Applied Geo-Information Science</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">Maaslandcollege</h3>
+            <span class="text-xs text-muted" data-key="edu_mbc_date">2016 – 2021</span>
+          </div>
+          <p class="text-xs text-soft" data-key="edu_mbc_degree">Senior General Secondary Education (HAVO)</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /right col -->
+</div><!-- /grid -->
+
+<!-- ═══════════════════════════ JAVASCRIPT ═══════════════════════════ -->
+<script>
+  // ─── Translations ────────────────────────────────────────────────────────────
+  const translations = {
+    en: {
+      sec_photo: "Photo",
+      sec_contacts: "Contacts",
+      sec_languages: "Languages",
+      sec_name: "Name",
+      sec_about: "About Myself",
+      sec_skills: "Skills",
+      sec_experience: "Experience",
+      sec_education: "Education",
+      contact_email_label: "Email",
+      lang_dutch: "Dutch",
+      lang_dutch_level: "Native",
+      lang_english: "English",
+      lang_english_level: "Professional",
+      name_title: "GIS Specialist",
+      about_text: `I am a GIS Specialist building geospatial products at Glint Solar. I work across multiple countries
+        as part of a team designing data pipelines and customer-facing GIS tooling on AWS, mostly with Python
+        and Shell. I focus on turning complex spatial data into reliable products. Outside of work, I compete
+        in the Dutch national GeoGuessr championship.`,
+      skills_tech_heading: "Technical",
+      skills_personal_heading: "Personal",
+      skill_p1: "Leadership",
+      skill_p2: "Strategic Thinking",
+      skill_p3: "Commitment",
+      skill_p4: "Agile / Scrum",
+      skill_p5: "Client Communication",
+      skill_p6: "Entrepreneurship",
+      exp_glint_date: "Feb 2024 – Present",
+      exp_glint_title1: "GIS Specialist",
+      exp_glint_title2: "Intern Data Engineer",
+      exp_glint_desc1: `Managed geospatial data for assigned countries, adding and maintaining data layers to enhance platform
+        functionality. Communicated with customers to understand data needs and provided tailored solutions,
+        ensuring the integration of relevant geospatial datasets.`,
+      exp_glint_desc2: `Gained extensive knowledge of AWS and B2B SaaS platforms. Improved programming skills by writing shell
+        scripts and working with Python for data manipulation, using libraries like Beautiful Soup for web scraping.`,
+      exp_gis_date: "Jun 2024 – Present",
+      exp_gis_title: "Owner / Freelancer",
+      exp_gis_desc: `Own freelance business offering GIS specialist services. Improved technical skills in GIS software,
+        spatial data analysis, and interactive maps while learning accounting, entrepreneurship, and client communication.`,
+      exp_atlas_date: "Jan 2022 – Jul 2025",
+      exp_atlas_title: "Board Member &amp; President",
+      exp_atlas_desc: `Organised guest lectures, social events, pub quizzes, and end-of-year galas. Managed the association's
+        finances, sought out sponsors, and maintained ongoing sponsor relationships.`,
+      exp_doorn_date: "Aug 2023 – Jan 2024",
+      exp_doorn_title: "Intern GIS Specialist",
+      exp_doorn_desc: `Developed first coding skills creating in-house tools with ArcGIS and building a custom data model.
+        Used FME to manipulate and transform spatial data, enhancing integration and automation of workflows.`,
+      exp_heijmans_date: "Nov 2022 – Feb 2023",
+      exp_heijmans_title: "Intern GIS Specialist",
+      exp_heijmans_desc: `Gained experience in a large corporate environment using ArcGIS and FME for geospatial data management.
+        Contributed to real-world GIS projects during a 10-week full-time internship.`,
+      exp_kruidvat_date: "Oct 2019 – Sep 2023",
+      exp_kruidvat_title: "Stock Clerk",
+      exp_kruidvat_desc: `Developed leadership skills by managing a team of 3–6 people, coordinating tasks and ensuring smooth
+        store operations.`,
+      edu_has_date: "2021 – 2025",
+      edu_has_degree: "Bachelor Applied Geo-Information Science",
+      edu_mbc_date: "2016 – 2021",
+      edu_mbc_degree: "Senior General Secondary Education (HAVO)",
+    },
+
+    nl: {
+      sec_photo: "Foto",
+      sec_contacts: "Contacten",
+      sec_languages: "Talen",
+      sec_name: "Naam",
+      sec_about: "Over Mij",
+      sec_skills: "Vaardigheden",
+      sec_experience: "Ervaring",
+      sec_education: "Opleiding",
+      contact_email_label: "E-mail",
+      lang_dutch: "Nederlands",
+      lang_dutch_level: "Moedertaal",
+      lang_english: "Engels",
+      lang_english_level: "Professioneel",
+      name_title: "GIS-specialist",
+      about_text: `Ik ben GIS-specialist en bouw geospatiale producten bij Glint Solar. Ik werk voor meerdere landen
+        als onderdeel van een team dat datapipelines en klantgerichte GIS-tooling op AWS ontwerpt, voornamelijk
+        met Python en Shell. Ik richt me op het omzetten van complexe ruimtelijke data in betrouwbare producten.
+        Buiten mijn werk neem ik deel aan het Nederlands kampioenschap GeoGuessr.`,
+      skills_tech_heading: "Technisch",
+      skills_personal_heading: "Persoonlijk",
+      skill_p1: "Leiderschap",
+      skill_p2: "Strategisch Denken",
+      skill_p3: "Betrokkenheid",
+      skill_p4: "Agile / Scrum",
+      skill_p5: "Klantcommunicatie",
+      skill_p6: "Ondernemerschap",
+      exp_glint_date: "Feb 2024 – Heden",
+      exp_glint_title1: "GIS-specialist",
+      exp_glint_title2: "Stagiair Data-engineer",
+      exp_glint_desc1: `Beheerde geospatiale data voor toegewezen landen, voegde datalaags toe en onderhield deze om de
+        functionaliteit van het platform te verbeteren. Communiceerde met klanten om databehoeften te begrijpen
+        en leverde op maat gemaakte oplossingen.`,
+      exp_glint_desc2: `Deed uitgebreide kennis op over AWS en B2B SaaS-platforms. Verbeterde programmeervaardigheden door
+        shellscripts te schrijven en met Python te werken voor datamanipulatie, met bibliotheken zoals Beautiful Soup.`,
+      exp_gis_date: "Jun 2024 – Heden",
+      exp_gis_title: "Eigenaar / Freelancer",
+      exp_gis_desc: `Eigen freelancebedrijf voor GIS-diensten. Verbeterde technische vaardigheden in GIS-software,
+        ruimtelijke data-analyse en interactieve kaarten, terwijl ik boekhouding, ondernemerschap en
+        klantcommunicatie leerde.`,
+      exp_atlas_date: "Jan 2022 – Jul 2025",
+      exp_atlas_title: "Bestuurslid &amp; Voorzitter",
+      exp_atlas_desc: `Organiseerde gastlezingen, sociale evenementen, pubquizzen en eindejaarsgala's. Beheerde de
+        financiën van de vereniging, zocht sponsors en onderhield lopende sponsorrelaties.`,
+      exp_doorn_date: "Aug 2023 – Jan 2024",
+      exp_doorn_title: "Stagiair GIS-specialist",
+      exp_doorn_desc: `Ontwikkelde eerste programmeervaardigheden door interne tools te maken met ArcGIS en een aangepast
+        datamodel te bouwen. Gebruikte FME om ruimtelijke data te manipuleren en te transformeren.`,
+      exp_heijmans_date: "Nov 2022 – Feb 2023",
+      exp_heijmans_title: "Stagiair GIS-specialist",
+      exp_heijmans_desc: `Deed ervaring op in een grote bedrijfsomgeving met ArcGIS en FME voor geospatiale databeheer.
+        Droeg bij aan echte GIS-projecten tijdens een voltijdse stage van 10 weken.`,
+      exp_kruidvat_date: "Okt 2019 – Sep 2023",
+      exp_kruidvat_title: "Magazijnmedewerker",
+      exp_kruidvat_desc: `Ontwikkelde leiderschapsvaardigheden door een team van 3–6 mensen aan te sturen, taken te
+        coördineren en de soepele winkeloperaties te waarborgen.`,
+      edu_has_date: "2021 – 2025",
+      edu_has_degree: "Bachelor Applied Geo-Information Science",
+      edu_mbc_date: "2016 – 2021",
+      edu_mbc_degree: "Hoger Algemeen Voortgezet Onderwijs (HAVO)",
+    }
+  };
+
+  // ─── Language switch ─────────────────────────────────────────────────────────
+  let currentLang = 'en';
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    const t = translations[lang];
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.dataset.key;
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+    document.documentElement.lang = lang === 'nl' ? 'nl' : 'en';
+    document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+    document.getElementById('btn-nl').className = 'lang-btn' + (lang === 'nl' ? ' active' : '');
+  }
+
+  // ─── Scroll fade-in ──────────────────────────────────────────────────────────
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
+>
+>
+</html>
+>
