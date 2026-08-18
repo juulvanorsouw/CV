@@ -112,9 +112,11 @@
     /* Print */
     @media print {
       .no-print { display: none !important; }
-      body { background: white; color: black; }
+      body { background: white; color: #111; }
+      * { color: #111 !important; }
       .section-header { border-bottom-color: #ccc; }
       .skill-chip { border-color: #ccc; color: #333; background: #f5f5f5; }
+      .fade-in { opacity: 1 !important; transform: none !important; }
     }
 
     /* Fade in */
@@ -131,9 +133,9 @@
     <span class="font-heading text-xs tracking-widest uppercase text-soft">Juul van Orsouw</span>
     <div class="flex items-center gap-1">
       <!-- Language -->
-      <button id="btn-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+      <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
       <span class="text-border text-xs">|</span>
-      <button id="btn-nl" class="lang-btn" onclick="setLanguage('nl')">NL</button>
+      <button id="btn-nl" class="lang-btn active" onclick="setLanguage('nl')">NL</button>
     </div>
   </div>
 </nav>
@@ -344,33 +346,6 @@
           </p>
         </div>
 
-        <!-- GIS Consultancy Juul -->
-        <div class="exp-item pb-5">
-          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
-            <h3 class="font-heading text-base font-bold text-white">GIS Consultancy Juul</h3>
-            <span class="text-xs text-muted" data-key="exp_gis_date">Jun 2024 – Present</span>
-          </div>
-          <p class="text-xs text-soft mb-2" data-key="exp_gis_title">Owner / Freelancer</p>
-          <p class="text-xs leading-relaxed text-white/50" data-key="exp_gis_desc">
-            Own freelance business offering GIS specialist services. Improved technical skills in GIS software,
-            spatial data analysis, and interactive maps while learning accounting, entrepreneurship, and client
-            communication.
-          </p>
-        </div>
-
-        <!-- Atlas -->
-        <div class="exp-item pb-5">
-          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
-            <h3 class="font-heading text-base font-bold text-white">Atlas (Student Association)</h3>
-            <span class="text-xs text-muted" data-key="exp_atlas_date">Jan 2022 – Jul 2025</span>
-          </div>
-          <p class="text-xs text-soft mb-2" data-key="exp_atlas_title">Board Member &amp; President</p>
-          <p class="text-xs leading-relaxed text-white/50" data-key="exp_atlas_desc">
-            Organised guest lectures, social events, pub quizzes, and end-of-year galas. Managed the association's
-            finances, sought out sponsors, and maintained ongoing sponsor relationships.
-          </p>
-        </div>
-
         <!-- Van Doorn -->
         <div class="exp-item pb-5">
           <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
@@ -405,19 +380,59 @@
           </div>
           <p class="text-xs text-soft mb-2" data-key="exp_kruidvat_title">Stock Clerk</p>
           <p class="text-xs leading-relaxed text-white/50" data-key="exp_kruidvat_desc">
-            Developed leadership skills by managing a team of 3–6 people, coordinating tasks and ensuring smooth
-            store operations.
+            Stocked shelves, worked the register, and helped customers on the shop floor, while also developing
+            leadership skills by managing a team of 3–6 people and coordinating daily tasks to keep store operations
+            running smoothly.
           </p>
         </div>
 
       </div>
     </div>
 
-    <!-- 08 EDUCATION -->
+    <!-- 08 SIDE ACTIVITIES -->
+    <div class="fade-in">
+      <div class="section-header">
+        <span class="section-label" data-key="sec_side_activities">Side Activities</span>
+        <span class="section-num">08</span>
+      </div>
+
+      <div>
+
+        <!-- Atlas -->
+        <div class="exp-item pb-5">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">Atlas (Student Association)</h3>
+            <span class="text-xs text-muted" data-key="exp_atlas_date">Jan 2022 – Jul 2025</span>
+          </div>
+          <p class="text-xs text-soft mb-2" data-key="exp_atlas_title">Board Member &amp; President</p>
+          <p class="text-xs leading-relaxed text-white/50" data-key="exp_atlas_desc">
+            Organised guest lectures, social events, pub quizzes, and end-of-year galas. Managed the association's
+            finances, sought out sponsors, and maintained ongoing sponsor relationships.
+          </p>
+        </div>
+
+        <!-- GIS Consultancy Juul -->
+        <div class="exp-item">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 mb-1">
+            <h3 class="font-heading text-base font-bold text-white">GIS Consultancy Juul</h3>
+            <span class="text-xs text-muted" data-key="exp_gis_date">Jun 2024 – Present</span>
+          </div>
+          <p class="text-xs text-soft mb-2" data-key="exp_gis_title">Owner / Freelancer</p>
+          <p class="text-xs leading-relaxed text-white/50" data-key="exp_gis_desc">
+            Own freelance business offering GIS specialist services. Improved technical skills in GIS software,
+            spatial data analysis, and interactive maps while learning accounting, entrepreneurship, and client
+            communication.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 09 EDUCATION -->
     <div class="fade-in pb-16">
       <div class="section-header">
         <span class="section-label" data-key="sec_education">Education</span>
-        <span class="section-num">08</span>
+        <span class="section-num">09</span>
       </div>
 
       <div>
@@ -456,6 +471,7 @@
       sec_about: "About Myself",
       sec_skills: "Skills",
       sec_experience: "Experience",
+      sec_side_activities: "Side Activities",
       sec_education: "Education",
       contact_email_label: "Email",
       lang_dutch: "Dutch",
@@ -500,9 +516,10 @@
       exp_heijmans_desc: `Gained experience in a large corporate environment using ArcGIS and FME for geospatial data management.
         Contributed to real-world GIS projects during a 10-week full-time internship.`,
       exp_kruidvat_date: "Oct 2019 – Sep 2023",
-      exp_kruidvat_title: "Stock Clerk",
-      exp_kruidvat_desc: `Developed leadership skills by managing a team of 3–6 people, coordinating tasks and ensuring smooth
-        store operations.`,
+      exp_kruidvat_title: "Stock Clerk &amp; Supervisor",
+      exp_kruidvat_desc: `Stocked shelves, worked the register, and helped customers on the shop floor, while also developing
+        leadership skills by managing a team of 3–6 people and coordinating daily tasks to keep store operations
+        running smoothly.`,
       edu_has_date: "2021 – 2025",
       edu_has_degree: "Bachelor Applied Geo-Information Science",
       edu_mbc_date: "2016 – 2021",
@@ -517,6 +534,7 @@
       sec_about: "Over Mij",
       sec_skills: "Vaardigheden",
       sec_experience: "Ervaring",
+      sec_side_activities: "Nevenactiviteiten",
       sec_education: "Opleiding",
       contact_email_label: "E-mail",
       lang_dutch: "Nederlands",
@@ -539,7 +557,7 @@
       exp_glint_date: "Feb 2024 – Heden",
       exp_glint_title1: "GIS-specialist",
       exp_glint_title2: "Stagiair Data-engineer",
-      exp_glint_desc1: `Beheerde geospatiale data voor toegewezen landen, voegde datalaags toe en onderhield deze om de
+      exp_glint_desc1: `Beheerde geospatiale data voor toegewezen landen, voegde datalagen toe en onderhield deze om de
         functionaliteit van het platform te verbeteren. Communiceerde met klanten om databehoeften te begrijpen
         en leverde op maat gemaakte oplossingen.`,
       exp_glint_desc2: `Deed uitgebreide kennis op over AWS en B2B SaaS-platforms. Verbeterde programmeervaardigheden door
@@ -559,12 +577,13 @@
         datamodel te bouwen. Gebruikte FME om ruimtelijke data te manipuleren en te transformeren.`,
       exp_heijmans_date: "Nov 2022 – Feb 2023",
       exp_heijmans_title: "Stagiair GIS-specialist",
-      exp_heijmans_desc: `Deed ervaring op in een grote bedrijfsomgeving met ArcGIS en FME voor geospatiale databeheer.
+      exp_heijmans_desc: `Deed ervaring op in een grote bedrijfsomgeving met ArcGIS en FME voor geospatiaal databeheer.
         Droeg bij aan echte GIS-projecten tijdens een voltijdse stage van 10 weken.`,
       exp_kruidvat_date: "Okt 2019 – Sep 2023",
-      exp_kruidvat_title: "Magazijnmedewerker",
-      exp_kruidvat_desc: `Ontwikkelde leiderschapsvaardigheden door een team van 3–6 mensen aan te sturen, taken te
-        coördineren en de soepele winkeloperaties te waarborgen.`,
+      exp_kruidvat_title: "Magazijnmedewerker en leidinggevende",
+      exp_kruidvat_desc: `Vulde schappen aan, draaide kassa en hielp klanten op de winkelvloer, en ontwikkelde daarnaast
+        leiderschapsvaardigheden door een team van 3–6 mensen aan te sturen en dagelijkse taken te coördineren
+        zodat de winkel soepel bleef draaien.`,
       edu_has_date: "2021 – 2025",
       edu_has_degree: "Bachelor Applied Geo-Information Science",
       edu_mbc_date: "2016 – 2021",
@@ -573,7 +592,7 @@
   };
 
   // ─── Language switch ─────────────────────────────────────────────────────────
-  let currentLang = 'en';
+  let currentLang = 'nl';
 
   function setLanguage(lang) {
     currentLang = lang;
@@ -594,10 +613,9 @@
     });
   }, { threshold: 0.06 });
   document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+  // ─── Default language ────────────────────────────────────────────────────────
+  setLanguage('nl');
 </script>
 </body>
 </html>
->
->
-</html>
->
